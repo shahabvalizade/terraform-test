@@ -3,3 +3,9 @@ resource "local_file" "pet" {
   content  = "My pet is a cat"
   file_permission = "0700"
 }
+
+resource "random_pet" "my_pet" {
+  prefix = "Mr"
+  separator = "."
+  length = 2
+}
