@@ -1,12 +1,12 @@
 variable "filename" {
-  default     = "/home/shahab/ProjectsArea/programmingtest/terraform-test/pets.txt"
+  default = "/home/shahab/ProjectsArea/programmingtest/terraform-test/pets.txt"
 }
 
 variable "content" {
-  default     = "I love pets!"
+  default = "I love pets!"
 }
 
 variable "prefix" {
-  default     = ["Mr", "Ms", "Sir", "Madam"]
-  type = list
+  default = ["Mr", "Ms", "Sir", "Madam"]
+  type    = list(any)
 }
