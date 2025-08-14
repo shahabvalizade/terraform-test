@@ -1,5 +1,5 @@
 variable "filename" {
-  default = "/home/shahab/ProjectsArea/programmingtest/terraform-test/pets.txt"
+  default = "/home/shahab/ProjectsArea/programmingtest/terraform-test/pet.txt"
 }
 
 variable "content" {
