@@ -1,6 +1,7 @@
 resource "local_file" "pet" {
-  filename = "/home/shahab/ProjectsArea/programmingtest/terraform-test/pet.txt"
-  content  = data.local_file.dog.content
+  filename = var.filename[count.index]
+  content  = "I Love Pets!"
+  count = length(var.filename)
 }
 
 resource "random_pet" "my_pet" {
@@ -8,6 +9,6 @@ resource "random_pet" "my_pet" {
   length = 2
 }
 
-data "local_file" "dog" {
-  filename = "/home/shahab/ProjectsArea/programmingtest/terraform-test/dogs.txt"
+output "pet" {
+  value = local_file.pet[*].filename
 }
