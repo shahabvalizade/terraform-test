@@ -1,7 +1,7 @@
 resource "local_file" "pet" {
-  filename = var.filename[count.index]
+  filename = each.value
   content  = "I Love Pets!"
-  count = length(var.filename)
+  for_each = toset(var.filename)
 }
 
 resource "random_pet" "my_pet" {
@@ -10,5 +10,5 @@ resource "random_pet" "my_pet" {
 }
 
 output "pet" {
-  value = local_file.pet[*].filename
+  value = { for k, v in local_file.pet : k => v.filename }
 }
